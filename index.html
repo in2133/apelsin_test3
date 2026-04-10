@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APELSIN AI Research</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>n8n Чат (Официальный виджет)</title>
+    <!-- Подключаем стили официального виджета -->
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
     <style>
         html {
             scroll-behavior: smooth;
@@ -74,5 +75,33 @@
     <footer id="contact" class="text-center py-6 text-sm text-gray-600 border-t border-gray-900">
         © 2026 APELSIN AI. All rights reserved.
     </footer>
+
+    <!-- Контейнер, куда встроится чат -->
+    <div id="n8n-chat"></div>
+
+    <!-- Подключаем и запускаем виджет -->
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+        createChat({
+            webhookUrl: 'https://n8n-production-1073f.up.railway.app/webhook/b817e11a-4fac-4c8e-99c4-a75789c288b2/chat', // <-- ВАЖНО: Ссылка из Chat Trigger
+            target: '#n8n-chat',        // ID контейнера
+            mode: 'window',             // Режим всплывающего окна
+            showWelcomeScreen: true,    // Показывать экран приветствия
+            initialMessages: [          // Первые сообщения от бота
+                'Привет! 👋',
+                'Я ваш ассистент. Задавайте вопросы.'
+            ],
+            i18n: {                     // Перевод интерфейса
+                en: {
+                    title: 'Чат с поддержкой',
+                    subtitle: 'Мы онлайн и готовы помочь',
+                    footer: '',
+                    getStarted: 'Новый диалог',
+                    inputPlaceholder: 'Введите ваше сообщение...',
+                }
+            },
+        });
+    </script>
 </body>
 </html>
